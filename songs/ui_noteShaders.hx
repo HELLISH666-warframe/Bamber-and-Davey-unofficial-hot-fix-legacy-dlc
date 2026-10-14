@@ -58,10 +58,28 @@ function onStrumCreation(e) {
     Assets.exists(Paths.image('game/notes/' + strumLines.members[e.player].characters[0].xml.get("noteskin"))) ? port=strumLines.members[e.player].characters[0].xml.get("noteskin") : port="default";
 	e.sprite = "game/notes/" +port;
 }
-function onPlayerHit(e){
+
+function onPlayerHit(e)
 	e.note.splash = (Assets.exists(Paths.image("game/splashes/"+boyfriend.xml.get("noteskin"))) ? boyfriend.xml.get("noteskin") : "default");
-	}
 
 function extractRgbChannels(color:Int):Array<Int> {
     return [(color >> 16 & 0xff), (color >> 8) & 0xff, color & 0xff];
+}
+
+function onSplashShown(e){
+    fuckk = new CustomShader("ColoredNoteShader");
+
+    var coloor = defaultNoteColors;
+        
+    var colorations = (strumLines.members[e.strum].characters[0]).xml.get("noteColors");
+
+    if (colorations != null) {
+        fuck = colorations.split(",");
+            
+        coloor = FlxColor.fromString(fuck[e.splash.strumID]);
+    }
+    fuckk.r = ((coloor >> 16) & 0xFF);
+    fuckk.g = ((coloor >> 8) & 0xFF);
+    fuckk.b = ((coloor) & 0xFF);
+    e.splash.shader = new CustomShader("ColoredNoteShader");
 }

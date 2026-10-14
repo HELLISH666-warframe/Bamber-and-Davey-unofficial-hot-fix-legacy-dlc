@@ -25,7 +25,8 @@ var parentDisabler:FunkinParentDisabler;
 
 //Bamber_shit.
 var countTimer;
-var diffColors = ['normal'=>0xfcfc04,'easy'=>0x04fc04,'hard'=>0xfc0404,'absolutely fucking fucked'=>0xfc0404];
+var diffColors = ['normal'=>0xfcfc04,'easy'=>0x04fc04,'hard'=>0xfc0404,'absolutely fucking fucked'=>0xfc0404,
+'vip'=>0xFFE2932E];
 var countdownTempo = 1 / Math.pow(2, Math.floor(Math.log(Conductor.bpm/120) / Math.log(2)));
 
 var countdownSprite = new FlxSprite();
@@ -144,7 +145,6 @@ function selectOption() {
 					executeFuncMultiple("onCountdown", [swagCounter, countdownSprite], [true, null]);
 				}
 				else {
-					inPlayState=true;
 					close();
 				}
 
@@ -153,7 +153,6 @@ function selectOption() {
         return false;
 			}
 			else{
-			inPlayState=true;
 			close();
 			}
 		case "Cancel":
@@ -184,12 +183,9 @@ function selectOption() {
 		case "Change Controls":
 			persistentDraw = false;
 			openSubState(new KeybindsOptions());
-		case "Change Options":
-			inPlayState=true;
-			FlxG.switchState(new ModState("BND/BNDSettings"));
+		case "Change Options":FlxG.switchState(new ModState('BND/BNDSettings',{"exitState":(_) ->  FlxG.switchState(new PlayState())}));
 		case "Exit to charter":
 			FlxG.switchState(new Charter(PlayState.SONG.meta.name, PlayState.difficulty/*, true*/));
-			inPlayState=false;
 		case "Exit to menu":
 			if (PlayState.chartingMode && Charter.undos.unsaved)
 				game.saveWarn(false);
@@ -200,7 +196,6 @@ function selectOption() {
 				game.strumLines.forEachAlive(function(grp) grp.notes.__forcedSongPos = Conductor.songPosition);
 
 				CoolUtil.playMenuSong();
-				inPlayState=false;
 				FlxG.switchState(PlayState.isStoryMode ? new StoryMenuState() : new FreeplayState());
 			}
 

@@ -153,9 +153,8 @@ function update(elapsed) {
     });
 
 	if (FlxG.mouse.overlaps(scorText) && FlxG.mouse.pressed){
-		FlxG.save.data.Bamber_SONGSONG = songser[subCurSelected];
 		persistentUpdate = !persistentDraw;
-		openSubState(new ModSubState("substates/stats-test"));
+		openSubState(new ModSubState("substates/stats-test",{"song":songser[subCurSelected]}));
 	}
 	if (FlxG.keys.justPressed.J) {
 		trace(getTheThingie(songser[subCurSelected].name,'normal','test'));
@@ -254,9 +253,8 @@ function change(a) {
 }
 function enterSong() {
 	CoolUtil.playMenuSFX(1, getVolume(1, 'sfx'));
-	openSubState(new ModSubState("substates/Freeplay_substate"));
+	openSubState(new ModSubState("substates/Freeplay_substate",{"song":songser[subCurSelected]}));
 	persistentUpdate = !persistentDraw;
-	FlxG.save.data.Bamber_SONGSONG = songser[subCurSelected];
 }
 function destroy() WindowUtils.set_suffix("");
 

@@ -5,7 +5,7 @@ import openfl.filters.ShaderFilter;
 //import openfl.filters.ColorMatrixFilter;
 
 var coolCam = new FlxCamera();
-var curSong=FlxG.save.data.Bamber_SONGSONG;
+var curSong=data.song;
 
 var songName = new Alphabet(285.25, 30, 0, true);
 var diff_Text = new FlxText(500, 80);

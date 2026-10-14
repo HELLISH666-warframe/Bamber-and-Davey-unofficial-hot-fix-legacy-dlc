@@ -87,13 +87,18 @@ function update(){
         }
     }
     if (controls.BACK){
-        if(inPlayState){
-            inPlayState=false;
-            FlxG.switchState(new PlayState());
-        }
-        else FlxG.switchState(new ModState("BND/BNDMenu"));
+        exit();
     }
     if (controls.ACCEPT&&optionsFile[curMenu][curSelect][4]=='Bool') acceptThingieAndNotDie();
+}
+
+public var exitCallback:Dynamic->Void;
+function exit() {
+	if (data != null) {
+		exitCallback=data.exitState;
+		return exitCallback(data.exitState);
+	}
+	FlxG.switchState(new MainMenuState());
 }
 
 function acceptThingieAndNotDie(){

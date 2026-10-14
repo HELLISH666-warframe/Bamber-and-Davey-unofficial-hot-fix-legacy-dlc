@@ -11,7 +11,7 @@
 		"Music": ["Glitch.smh"],
 		"Chart": {"normal": ["Glitch.smh"]},
 		"Code": ["Glitch.smh"],
-		"title":"Judgement Farm 2","background":"undertalestage"
+		"delay":32,"title":"Judgement Farm 2","background":"undertalestage"
 	},
 	"freeplayShit": {
 		"album": 2.5,

@@ -1,5 +1,14 @@
 public static var bop = false;
 
+function postCreate() {
+	for(i in 0...strumLines.length){
+		if(!strumLines.members[i].visible)return;
+		for(l in 0...strumLines.members[i].members.length)
+	strumLines.members[i].members[l].extraCopyFields=['alpha','scale.x','scale.y'];
+	}
+    //Fucks_up_sustians_:(
+}
+
 function beatHit(curBeat:Int) {
     if(curBeat == -4) bop = false;
     camZoomingInterval = bop ? 1 : 4;
@@ -19,24 +28,16 @@ function beatHit(curBeat:Int) {
     }
 }
 
-//Memory_leak!
-function update(elapsed:Float) {
-    //strumLines.members[0].notes.forEach((note) -> {trace(note);});
-    //return;
-    for(b in 0...playerStrums.members.length){
-        for (i in playerStrums.notes) {
-            if(i.noteData==b&&i.strumTime-Conductor.songPosition<=900)
-            i.scale.set(playerStrums.members[b].scale.x,playerStrums.members[b].scale.y);
-        }
+function onPostNoteCreation(e) {
+	//trace(e.noteSprite);
+    /*e.note.gapFix = 10;
+	e.note.forceIsOnScreen = true;
+	e.note.clipRect = -57485784758934758934758934789;*/
+    if (e.note.isSustainNote){
+    //trace(e.note.sustainParent);
+    e.note.gapFix = 900;
+    e.note.updateHitbox();
     }
-
-    for(b in 0...cpuStrums.members.length){
-        for (i in cpuStrums.notes) {
-            if(i.noteData==b&&i.strumTime-Conductor.songPosition<=900)
-            i.scale.set(cpuStrums.members[b].scale.x,cpuStrums.members[b].scale.y);
-        }
-    }
-
-        //playerStrums.members[i].scale.x
-    //for(b in strumLines)for(i in b.notes) i.scale.set(0.4,0.4);
+    e.note.clipRect = 0;
+    e.note.forceIsOnScreen = true;
 }

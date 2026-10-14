@@ -14,7 +14,7 @@
 		"Music": ["Glitch.smh"],
 		"Chart": {"normal": ["???"]},
 		"Code": ["???"],
-		"title":"???","background":"???"
+		"delay":36,"title":"???","background":"???"
 	},
 	"freeplayShit": {
 		"album": 2.5,

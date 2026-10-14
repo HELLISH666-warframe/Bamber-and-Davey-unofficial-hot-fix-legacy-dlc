@@ -13,7 +13,6 @@ var stateQuotes:Map<String, String> = [
 ];
 
 static var hasseen = false;
-public static var inPlayState = false;
 
 function destroy(){
 	hasseen = false;

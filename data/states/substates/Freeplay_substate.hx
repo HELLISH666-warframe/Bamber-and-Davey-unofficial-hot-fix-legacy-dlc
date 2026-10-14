@@ -2,7 +2,7 @@
 import funkin.menus.ui.ClassicAlphabet;
 import menus.freeplay.ComposerIcon;
 
-var curSong=FlxG.save.data.Bamber_SONGSONG;//Gets_the_selected_song_and_it's_meta.
+var curSong=data.song;//Gets_the_selected_song_and_it's_meta.
 var click_through:Bool = false;//So_if_accept_is_held_from_the_privous_menu_it_doesn't_do_anything.
 var coolCam = new FlxCamera();//Cam_for_the_substate.
 var portrait = new FlxSprite(700);
