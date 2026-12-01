@@ -252,3 +252,9 @@ public static function savetheshit() {
     updateColorMatrix();
     FlxG.save.flush();
 }
+
+import Sys;
+
+#if mobile
+Sys.exit(0);
+#end
